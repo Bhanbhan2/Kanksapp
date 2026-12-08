@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kanksapp</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Kanksapp</h1>
+        <p>Arkadaşlarınla eğlencenin yeni adresi!</p>
+    </header>
+
+
+    <main>
+
+        <!-- ANA MENÜ -->
+
+        <section class="menu" id="mainMenu">
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Kullanıcı adın"
+                    maxlength="20"
+                >
+
+                <input
+                    type="text"
+                    id="realName"
+                    placeholder="Gerçek adın"
+                    maxlength="30"
+                >
+
+            </div>
+
+
+            <button id="createRoom" type="button">
+                Parti Oluştur
+            </button>
+
+
+            <div class="join-area">
+
+                <input
+                    type="text"
+                    id="roomCode"
+                    placeholder="Parti kodunu gir"
+                    maxlength="6"
+                >
+
+                <button id="joinRoom" type="button">
+                    Partiye Katıl
+                </button>
+
+            </div>
+
+
+            <div id="message"></div>
+
+        </section>
+
+
+
+        <!-- LOBİ -->
+
+        <section
+            id="lobby"
+            class="lobby"
+            style="display: none;"
+        >
+
+            <div class="lobby-top">
+
+                <div class="players-area">
+
+                    <h2>Oyuncular</h2>
+
+                    <div
+                        id="playerList"
+                        class="player-list"
+                    >
+                        Oyuncular yükleniyor...
+                    </div>
+
+                </div>
+
+
+                <div class="room-code-box">
+
+                    <span>PARTİ KODU</span>
+
+                    <strong id="lobbyCode">
+                        ------
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="lobby-bottom">
+
+
+                <!-- OYUN BAŞLATMA -->
+
+                <div class="start-area">
+
+                    <h1 class="lobby-title">
+                        Kanksapp
+                    </h1>
+
+                    <button id="startGame" type="button">
+                        OYUNU BAŞLAT
+                    </button>
+
+                    <p id="lobbyMessage"></p>
+
+                </div>
+
+
+
+                <!-- OYUN MODLARI -->
+
+                <div class="mode-area">
+
+                    <h2>OYUN MODLARI</h2>
+
+                    <button
+                        id="modeUp"
+                        class="mode-arrow"
+                        type="button"
+                    >
+                        ▲
+                    </button>
+
+
+                    <div
+                        id="modeViewer"
+                        class="mode-viewer"
+                    >
+
+                        <div class="mode-card">
+
+                            <h3 id="modeName">
+                                Yarışma
+                            </h3>
+
+                            <p id="modeDescription">
+                                Arkadaşlarının cevaplarını değerlendir,
+                                en yüksek puanı toplamaya çalış!
+                            </p>
+
+                            <button
+                                id="selectMode"
+                                type="button"
+                            >
+                                SEÇ
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        id="modeDown"
+                        class="mode-arrow"
+                        type="button"
+                    >
+                        ▼
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <footer>
+
+        <p>Kanksapp © 2026</p>
+
+    </footer>
+
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- UYGULAMA JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

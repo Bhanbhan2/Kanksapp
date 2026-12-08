@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #171526;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* BAŞLIK */
+header {
+    text-align: center;
+    margin-top: 55px;
+}
+
+header h1 {
+    font-size: 55px;
+    color: #a78bfa;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #c4c0d8;
+}
+
+/* ANA MENÜ */
+main {
+    width: 90%;
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.menu {
+    background: #29263e;
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    border: 1px solid #514477;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* KARAKTER BÖLÜMÜ */
+.character-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    margin-bottom: 25px;
+    background: #211e34;
+    border: 1px solid #494064;
+    border-radius: 17px;
+}
+
+.character-button {
+    width: 115px;
+    height: 115px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #9b7af5;
+    background: #40365e;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.character-button:hover {
+    transform: scale(1.06);
+    border-color: #c4b5fd;
+}
+
+.character-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.character-info {
+    margin-top: 13px;
+}
+
+.character-info h3 {
+    font-size: 17px;
+    color: #d8ccff;
+}
+
+.character-info p {
+    font-size: 12px;
+    color: #aaa3c2;
+    margin-top: 5px;
+}
+
+/* GİRİŞ ALANLARI */
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    border: 2px solid #51466e;
+    background: #1e1b30;
+    color: white;
+    font-size: 15px;
+    text-align: center;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a78bfa;
+}
+
+input::placeholder {
+    color: #aaa3c2;
+}
+
+/* BUTONLAR */
+button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 11px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #7544df;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#createRoom {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* PARTİYE KATIL */
+.join-area {
+    padding-top: 20px;
+    border-top: 1px solid #51466e;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#joinRoom {
+    background: #6746b5;
+}
+
+#joinRoom:hover {
+    background: #7955d0;
+}
+
+/* MESAJ */
+#message {
+    margin-top: 15px;
+    color: #c4b5fd;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* ALT BİLGİ */
+footer {
+    margin-top: auto;
+    padding: 25px;
+    color: #85819e;
+}
+
+/* =================================
+   LOBİ
+================================= */
+
+.lobby {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    height: calc(100vh - 140px);
+    min-height: 600px;
+    margin: 20px auto;
+
+    grid-template-columns: 70% 30%;
+    grid-template-rows: 25% 75%;
+
+    gap: 8px;
+    padding: 0;
+}
+
+/* ÜST VE ALT KAPSAYICILAR */
+.lobby-top,
+.lobby-bottom {
+    display: contents;
+}
+
+/* OYUNCULAR */
+.players-area {
+    grid-column: 1;
+    grid-row: 1;
+
+    min-width: 0;
+    padding: 15px;
+
+    border: 2px solid #555;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.players-area h2 {
+    margin-bottom: 8px;
+}
+
+.player-list {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 15px 5px;
+    height: calc(100% - 35px);
+}
+
+.player-card {
+    flex: 0 0 100px;
+
+    text-align: center;
+    padding: 10px;
+
+    border-radius: 10px;
+    background: #333;
+
+    position: relative;
+}
+
+.player-avatar {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 3px solid #777;
+    background: #333;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player-username {
+    margin-top: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.player-crown {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 23px;
+}
+
+/* PARTİ KODU */
+.room-code-box {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #555;
+    border-radius: 12px;
+
+    min-width: 0;
+}
+
+.room-code-box strong {
+    font-size: clamp(22px, 3vw, 48px);
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* KANKSAPP VE OYUNU BAŞLAT */
+.start-area {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.lobby-title {
+    font-size: clamp(40px, 6vw, 75px);
+    color: #a78bfa;
+    margin-bottom: 65px;
+}
+
+#startGame {
+    width: auto;
+    min-width: 50%;
+    padding: 22px 35px;
+    font-size: 24px;
+}
+
+#lobbyMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* OYUN MODLARI */
+.mode-area {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+
+    border: 2px solid #555;
+    border-radius: 12px;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mode-area h2 {
+    text-align: center;
+    font-size: clamp(20px, 3vw, 38px);
+    margin: 10px 0 20px;
+}
+
+.mode-viewer {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-y: auto;
+}
+
+.mode-card {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    min-height: 65%;
+
+    border: 2px solid #555;
+    border-radius: 5px;
+}
+
+.mode-card h3 {
+    font-size: clamp(28px, 4vw, 55px);
+    color: #a78bfa;
+    margin: 15px 0;
+}
+
+.mode-card p {
+    font-size: 18px;
+    min-height: 65px;
+    margin-top: 10px;
+}
+
+.mode-card button {
+    margin-top: 15px;
+}
+
+.mode-arrow {
+    flex-shrink: 0;
+    width: 100%;
+    cursor: pointer;
+    padding: 12px;
+    margin: 5px 0;
+}
+
+/* MOBİL */
+@media (max-width: 700px) {
+
+    .lobby {
+        height: auto;
+        min-height: 0;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    .players-area {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 160px;
+    }
+
+    .room-code-box {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 120px;
+        padding: 15px;
+    }
+
+    .mode-area {
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 450px;
+    }
+
+    .start-area {
+        grid-column: 1;
+        grid-row: 4;
+        min-height: 350px;
+    }
+
+    .lobby-title {
+        font-size: 45px;
+        margin-bottom: 35px;
+    }
+
+    #startGame {
+        min-width: 70%;
+        font-size: 20px;
+    }
+}
+/* LOBİ AÇILDIĞINDA GENİŞ EKRAN KULLAN */
+main:has(.lobby[style*="grid"]) {
+    width: 95%;
+    max-width: 1600px;
+    margin: 20px auto;
+}
+
+.lobby {
+    width: 100%;
+    height: calc(100vh - 180px);
+    min-height: 650px;
+    grid-template-columns: 70% minmax(0, 30%);
+    grid-template-rows: 25% minmax(0, 75%);
+} 
+/* OYUNCU ALANINI GENİŞLET */
+.lobby {
+    grid-template-rows: 32% minmax(0, 68%);
+}
+
+.players-area {
+    overflow: visible;
+    min-height: 190px;
+}
+
+.player-list {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-top: 25px;
+}
